@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Julie × Longevity Life Academy — The Masterclass Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#02091C; --navy2:#050E28; --card:#0A1633; --line:#1E3160;
+    --blue:#1A7FFF; --sky:#7EC8FF; --gold:#C9A24B; --gold2:#E3C579;
+    --paper:#F4EEE2; --muted:#AFC0DF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#04091a;color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+
+  header.top{text-align:center;padding:28px 16px 10px}
+  header.top .kick{color:var(--gold2);font-size:12px;letter-spacing:4px;font-weight:700;text-transform:uppercase}
+  header.top h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;margin-top:6px;letter-spacing:.5px}
+  header.top p{color:var(--muted);font-size:14px;margin-top:8px}
+
+  .toolbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:14px 16px 22px}
+  .toolbar button,.toolbar a{background:var(--blue);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity .15s}
+  .toolbar button:hover{opacity:.85}
+  .toolbar .ghost{background:transparent;border:1px solid var(--line);color:var(--sky)}
+  .counter{color:var(--muted);font-size:13px}
+
+  .stage{max-width:1180px;margin:0 auto}
+  .frame{display:none;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid rgba(201,162,75,.18)}
+  .frame.active{display:block}
+
+  /* 16:9 slide canvas */
+  .slide{position:relative;width:100%;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+  .slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slide .grade{position:absolute;inset:0}
+
+  /* labels */
+  .kick{font-size:1.05vw;letter-spacing:.42em;font-weight:700;text-transform:uppercase;color:var(--gold2)}
+  .brandtag{position:absolute;top:3.4%;right:3.4%;z-index:6;display:flex;align-items:center;gap:.5vw;background:rgba(4,9,26,.55);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:.55vw 1vw;backdrop-filter:blur(6px)}
+  .brandtag .dot{width:.55vw;height:.55vw;border-radius:50%;background:var(--gold)}
+  .brandtag span{font-size:.82vw;letter-spacing:.28em;font-weight:700;text-transform:uppercase;color:var(--paper)}
+  .epno{position:absolute;top:3.4%;left:3.4%;z-index:6;font-family:'Cormorant Garamond',serif;font-size:1.5vw;font-weight:600;color:rgba(244,238,226,.85);letter-spacing:.05em}
+
+  /* AD LAYOUT: content sits bottom-left over cinematic footage */
+  .content{position:absolute;left:4%;right:4%;bottom:5%;z-index:5}
+  .eplabel{font-size:.95vw;letter-spacing:.32em;font-weight:700;text-transform:uppercase;color:var(--gold2);margin-bottom:1vw}
+  .quote{font-family:'Cormorant Garamond',serif;font-weight:600;color:#fff;line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .quote .q{color:var(--gold);font-weight:500}
+  .subline{font-size:1.15vw;color:#E7EEFB;margin-top:1.1vw;max-width:44%;line-height:1.4;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+  .attrib{font-size:.82vw;letter-spacing:.24em;font-weight:600;text-transform:uppercase;color:var(--muted);margin-top:1.2vw}
+
+  /* CTA pill locked bottom-left of content */
+  .cta{display:inline-flex;align-items:center;gap:.7vw;margin-top:1.6vw;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1204;border-radius:999px;padding:.85vw 1.7vw;font-size:1vw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(201,162,75,.35)}
+  .cta .arw{font-size:1.1vw}
+
+  /* GRAPHIC CARD — floats right side */
+  .gcard{position:absolute;right:4%;top:22%;z-index:6;width:30%;background:linear-gradient(160deg,rgba(10,22,51,.92),rgba(4,9,26,.92));border:1px solid rgba(201,162,75,.35);border-radius:1vw;padding:1.6vw 1.5vw;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .gcard .gk{font-size:.72vw;letter-spacing:.28em;font-weight:700;text-transform:uppercase;color:var(--gold2);margin-bottom:.9vw}
+  .gcard .gtitle{font-family:'Cormorant Garamond',serif;font-size:1.7vw;font-weight:600;line-height:1.05;color:#fff;margin-bottom:.9vw}
+  .grow{display:flex;justify-content:space-between;align-items:baseline;padding:.55vw 0;border-top:1px solid rgba(255,255,255,.09)}
+  .grow:first-of-type{border-top:none}
+  .grow .l{font-size:.86vw;color:var(--muted);letter-spacing:.02em}
+  .grow .v{font-family:'Cormorant Garamond',serif;font-size:1.35vw;font-weight:600;color:var(--gold2)}
+  .gbig{font-family:'Cormorant Garamond',serif;font-size:2.6vw;font-weight:700;color:var(--gold2);line-height:1;letter-spacing:-.02em}
+  .gnote{font-size:.8vw;color:#C9D6EF;margin-top:.7vw;line-height:1.35}
+  .chips{display:flex;flex-wrap:wrap;gap:.4vw;margin-top:.4vw}
+  .chip{font-size:.72vw;font-weight:600;letter-spacing:.04em;color:var(--paper);background:rgba(201,162,75,.14);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:.32vw .7vw}
+  .flip .old{color:#8FA0C2;text-decoration:line-through;font-family:'Cormorant Garamond',serif;font-size:1.5vw}
+  .flip .arw{color:var(--gold2);margin:.3vw 0;font-size:1vw;letter-spacing:.3em}
+  .flip .new{color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:1.9vw;font-weight:700;line-height:1.05}
+  .loop{display:flex;flex-direction:column;gap:.5vw}
+  .loopstep{display:flex;align-items:center;gap:.6vw;font-size:.92vw;color:#E7EEFB}
+  .loopstep b{color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:1.15vw}
+  .whyrow{font-family:'Cormorant Garamond',serif;font-size:1.55vw;font-weight:600;color:#fff;padding:.35vw 0}
+  .whyrow span{color:var(--gold2)}
+
+  /* scrims */
+  .scrim-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,6,18,.92) 0%,rgba(2,6,18,.55) 34%,rgba(2,6,18,.05) 62%,rgba(2,6,18,.35) 100%)}
+  .scrim-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,6,18,.75) 0%,rgba(2,6,18,.15) 40%,rgba(2,6,18,0) 62%)}
+
+  /* COVER */
+  .cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8%}
+  .cover .ckick{font-size:1vw;letter-spacing:.5em;font-weight:700;text-transform:uppercase;color:var(--gold2)}
+  .cover h2{font-family:'Cormorant Garamond',serif;font-size:6.2vw;font-weight:600;line-height:.98;margin:1.6vw 0;letter-spacing:-.01em}
+  .cover h2 em{font-style:italic;color:var(--gold2)}
+  .cover .csub{font-size:1.4vw;color:#DCE6F7;max-width:64%;line-height:1.4}
+  .cover .tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.7vw;color:var(--gold2);margin-top:2.2vw;letter-spacing:.02em}
+  .cover .meta{display:flex;gap:2.2vw;margin-top:2.4vw;color:var(--muted);font-size:.85vw;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .cover .meta b{color:var(--gold2)}
+  .goldrule{width:9vw;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.4vw auto}
+
+  /* CLOSE / index */
+  .close{padding:0}
+  .closehead{position:absolute;left:6%;top:8%;z-index:5}
+  .closehead .kick{font-size:.9vw}
+  .closehead h2{font-family:'Cormorant Garamond',serif;font-size:3.6vw;font-weight:600;line-height:1;margin-top:.6vw}
+  .grid7{position:absolute;left:6%;right:6%;top:32%;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+  .mcell{background:linear-gradient(160deg,rgba(10,22,51,.9),rgba(4,9,26,.9));border:1px solid rgba(201,162,75,.28);border-radius:.8vw;padding:1.1vw 1.1vw}
+  .mcell .n{font-family:'Cormorant Garamond',serif;font-size:1.5vw;color:var(--gold2);font-weight:700}
+  .mcell .t{font-family:'Cormorant Garamond',serif;font-size:1.35vw;color:#fff;font-weight:600;line-height:1.05;margin-top:.2vw}
+  .mcell .d{font-size:.78vw;color:var(--muted);margin-top:.45vw;line-height:1.35}
+  .closefoot{position:absolute;left:6%;right:6%;bottom:7%;z-index:5;display:flex;justify-content:space-between;align-items:flex-end}
+  .closefoot .tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2vw;color:var(--gold2)}
+  .closefoot .brand{font-size:.82vw;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:.5vw}
+
+  /* nav */
+  .nav{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:20px auto 0;padding:0 16px;gap:12px}
+  .nav button{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 22px;font-size:14px;font-weight:600;cursor:pointer}
+  .nav button:disabled{opacity:.35;cursor:default}
+  .dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:600px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);border:none;cursor:pointer;padding:0}
+  .dot.on{background:var(--gold)}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-width:1180px;margin:24px auto 0;padding:0 16px}
+  .thumb{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;aspect-ratio:16/9;background:var(--card)}
+  .thumb.on{border-color:var(--gold)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+  .thumb .tl{position:absolute;left:6px;bottom:5px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000}
+  footer{text-align:center;color:#6C7C98;font-size:12px;padding:34px 16px}
+  footer .verified{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kick">Julie Gibson Clark × Longevity Life Academy</div>
+  <h1>The Masterclass Series</h1>
+  <p>7 award-winning ad references · every word in Julie's own voice · verified from published sources</p>
+</header>
+
+<div class="toolbar">
+  <button id="prevTop">‹ Prev</button>
+  <span class="counter"><span id="cur">1</span> / <span id="tot">9</span></span>
+  <button id="nextTop">Next ›</button>
+  <button class="ghost" id="fs">Fullscreen</button>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- SLIDE 1 — COVER -->
+  <div class="frame active">
+    <div class="slide cover">
+      <img class="bg" src="cover.jpg" alt="Julie Gibson Clark">
+      <div class="grade" style="background:linear-gradient(180deg,rgba(2,6,18,.55),rgba(2,6,18,.72) 55%,rgba(2,6,18,.9))"></div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div style="position:relative;z-index:5">
+        <div class="ckick">The Masterclass Series</div>
+        <h2>Seven lessons.<br><em>One remarkable life.</em></h2>
+        <div class="goldrule"></div>
+        <div class="csub">The World&nbsp;#2 longevity champion becomes your teacher — a cinematic seven-part masterclass, told entirely in Julie's own words.</div>
+        <div class="tag">"It's Your Life. Live It Well."</div>
+        <div class="meta"><div><b>7</b> Episodes</div><div><b>#2</b> Rejuvenation Olympics</div><div><b>$12</b> a day, not millions</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — AD 01 THE HABIT -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s01_habit.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">01</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">The Habit Loop</div>
+        <div class="gtitle">One thing.<br>Until it's automatic.</div>
+        <div class="loop">
+          <div class="loopstep"><b>1.</b> Pick <b>one</b> new thing</div>
+          <div class="loopstep"><b>2.</b> Repeat it <b>daily</b></div>
+          <div class="loopstep"><b>3.</b> It runs <b>on its own</b></div>
+        </div>
+        <div class="gnote">Small. Repeatable. Forever — not willpower.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 01 · The Habit</div>
+        <div class="quote" style="font-size:5.4vw;max-width:66%"><span class="q">"</span>It's as easy as<br>brushing my teeth.<span class="q">"</span></div>
+        <div class="subline">Willpower fails. Habits don't. In Lesson 01, Julie shows you her one-thing-at-a-time method — how a single change becomes so automatic you never have to decide again.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, Business Insider (2024)</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — AD 02 THE MATH -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s02_math.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">02</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">The Ledger · Same Game</div>
+        <div class="grow"><div class="l">Julie · per month</div><div class="v">~$370</div></div>
+        <div class="grow"><div class="l">Bryan Johnson · per yr</div><div class="v">~$2M</div></div>
+        <div class="grow"><div class="l">World ranking</div><div class="v">#2</div></div>
+        <div class="gnote">She out-aged a $2M-a-year biohacker on roughly <b style="color:#E3C579">$12 a day</b>.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 02 · The Math</div>
+        <div class="quote" style="font-size:4.1vw;max-width:66%"><span class="q">"</span>Don't wait because you<br>think you can't afford it.<span class="q">"</span></div>
+        <div class="subline">She out-aged a $2M-a-year billionaire on roughly $12 a day. Lesson 02 hands you her exact monthly stack — the whole protocol, line by line.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, Daily Mail (2025)</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — AD 03 THE WHY -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s03_why.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">03</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard" style="top:14%">
+        <div class="gk">Her First Lesson</div>
+        <div class="gtitle">Three questions before any protocol</div>
+        <div class="whyrow">Your <span>why</span></div>
+        <div class="whyrow">Your <span>intention</span></div>
+        <div class="whyrow">Your <span>resources</span></div>
+        <div class="gnote">Get these right and every other choice becomes obvious.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 03 · The Why</div>
+        <div class="quote" style="font-size:4.1vw;max-width:64%"><span class="q">"</span>I want to be there for my<br>son as long as possible.<span class="q">"</span></div>
+        <div class="subline">Before a single supplement, Julie makes you answer three questions — your why, your intention, your resources. It's the reason you'll still be doing this in ten years.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, Longevity LIVE (2024)</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — AD 04 THE PLATE -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s04_plate.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">04</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">A Rainbow a Day</div>
+        <div class="gbig">1 lb</div>
+        <div class="gnote" style="margin-top:.3vw">of fresh vegetables, every single day.</div>
+        <div class="chips">
+          <span class="chip">Celery</span><span class="chip">Radish</span><span class="chip">Peppers</span>
+          <span class="chip">Carrot</span><span class="chip">Broccoli</span><span class="chip">Greens</span>
+        </div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 04 · The Plate</div>
+        <div class="quote" style="font-size:5vw;max-width:64%"><span class="q">"</span>I try to get a whole<br>rainbow of stuff.<span class="q">"</span></div>
+        <div class="subline">No meal plans, no measuring. Lesson 04 is Julie's one-pound-a-day rainbow rule — the simplest way she's found to eat for a longer life.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, Business Insider (2024)</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — AD 05 THE SLEEP -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s05_sleep.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">05</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">The Non-Negotiable</div>
+        <div class="gtitle">Sleep is the foundation.</div>
+        <div class="gnote">No gadget, no pill, no price tag replaces it. Everything else is built on top.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 05 · The Sleep</div>
+        <div class="quote" style="font-size:4vw;max-width:64%"><span class="q">"</span>You cannot biohack your way<br>out of a good night's sleep.<span class="q">"</span></div>
+        <div class="subline">The free protocol every gadget-obsessed biohacker gets wrong. Lesson 05 is Julie's exact sleep-hygiene routine — the foundation everything else is built on.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, in her own words</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 — AD 06 THE COMMITMENT -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s06_commit.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">06</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">Reframe the Timeline</div>
+        <div class="flip">
+          <div class="old">10 weeks to a beach body</div>
+          <div class="arw">▼</div>
+          <div class="new">The rest of your life.</div>
+        </div>
+        <div class="gnote">A method you keep — not a sprint you fail.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 06 · The Commitment</div>
+        <div class="quote" style="font-size:5.4vw;max-width:60%"><span class="q">"</span>This is the rest<br>of my life.<span class="q">"</span></div>
+        <div class="subline">This isn't ten weeks to a beach body. Lesson 06 rewires how you think about time — so you finally build the one plan you'll never abandon.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, Business Insider (2024)</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 — AD 07 THE BLUEPRINT -->
+  <div class="frame">
+    <div class="slide">
+      <img class="bg" src="s07_blueprint.jpg" alt="Julie Gibson Clark">
+      <div class="scrim-b"></div><div class="scrim-l"></div>
+      <div class="epno serif">07</div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="gcard">
+        <div class="gk">The Four Pillars</div>
+        <div class="gtitle">The whole method, in four words.</div>
+        <div class="whyrow"><span>Sleep</span></div>
+        <div class="whyrow"><span>Food</span></div>
+        <div class="whyrow"><span>Movement</span></div>
+        <div class="whyrow"><span>Connection</span></div>
+        <div class="gnote">No red light. No cold plunge. No expensive biohacks.</div>
+      </div>
+      <div class="content">
+        <div class="eplabel">Masterclass 07 · The Blueprint</div>
+        <div class="quote" style="font-size:4vw;max-width:66%"><span class="q">"</span>It comes down to sleep, food,<br>movement and connection.<span class="q">"</span></div>
+        <div class="subline">The capstone. Julie assembles all six lessons into one measurable Longevity Blueprint you keep for life — no gadgets, no fortune, just the four things that actually move the needle.</div>
+        <div class="attrib">Julie Gibson Clark · verbatim, in her own words</div>
+        <div class="cta">Enroll Now <span class="arw">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 — CLOSE / INDEX -->
+  <div class="frame">
+    <div class="slide close">
+      <img class="bg" src="close.jpg" alt="Julie Gibson Clark">
+      <div class="grade" style="background:linear-gradient(180deg,rgba(2,6,18,.9),rgba(2,6,18,.94))"></div>
+      <div class="brandtag"><span class="dot"></span><span>Longevity Life Academy</span></div>
+      <div class="closehead">
+        <div class="kick">The Complete Series</div>
+        <h2 class="serif">Seven ways to live it well.</h2>
+      </div>
+      <div class="grid7">
+        <div class="mcell"><div class="n">01</div><div class="t">The Habit</div><div class="d">Make it automatic.</div></div>
+        <div class="mcell"><div class="n">02</div><div class="t">The Math</div><div class="d">$12 a day, not millions.</div></div>
+        <div class="mcell"><div class="n">03</div><div class="t">The Why</div><div class="d">The reason you won't quit.</div></div>
+        <div class="mcell"><div class="n">04</div><div class="t">The Plate</div><div class="d">A rainbow, every day.</div></div>
+        <div class="mcell"><div class="n">05</div><div class="t">The Sleep</div><div class="d">The free foundation.</div></div>
+        <div class="mcell"><div class="n">06</div><div class="t">The Commitment</div><div class="d">The rest of your life.</div></div>
+        <div class="mcell"><div class="n">07</div><div class="t">The Blueprint</div><div class="d">Four pillars, one plan.</div></div>
+        <div class="mcell" style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(160deg,rgba(201,162,75,.95),rgba(201,162,75,.8));border-color:transparent">
+          <div style="font-family:'Cormorant Garamond',serif;font-weight:800;font-size:1.5vw;color:#1a1204;letter-spacing:.06em">ENROLL NOW</div>
+          <div style="font-size:.72vw;color:#3a2c08;margin-top:.3vw;letter-spacing:.14em">longevitylifeacademy.com</div>
+        </div>
+      </div>
+      <div class="closefoot">
+        <div>
+          <div class="tag serif">"It's Your Life. Live It Well."</div>
+          <div class="brand">Julie Gibson Clark × Longevity Life Academy</div>
+        </div>
+        <div style="text-align:right;color:#7C8CA8;font-size:.72vw;letter-spacing:.1em;max-width:26%">Every headline verbatim from Julie's published interviews, 2023–2025.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev">‹ Previous</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Next ›</button>
+</div>
+
+<div class="thumbs" id="thumbs"></div>
+
+<footer>Confidential — prepared for the Longevity Life Academy partnership. <span class="verified">All headlines are Julie Gibson Clark's verbatim words, verified from published sources.</span></footer>
+
+<script>
+  const frames=[...document.querySelectorAll('.frame')];
+  const N=frames.length;
+  const labels=['Cover','01 · Habit','02 · Math','03 · Why','04 · Plate','05 · Sleep','06 · Commit','07 · Blueprint','Series'];
+  const thumbImgs=['cover.jpg','s01_habit.jpg','s02_math.jpg','s03_why.jpg','s04_plate.jpg','s05_sleep.jpg','s06_commit.jpg','s07_blueprint.jpg','close.jpg'];
+  const dots=document.getElementById('dots'),thumbs=document.getElementById('thumbs');
+  let i=0;
+  for(let k=0;k<N;k++){
+    const dot=document.createElement('button');dot.className='dot'+(k===0?' on':'');dot.onclick=()=>go(k);dots.appendChild(dot);
+    const th=document.createElement('div');th.className='thumb'+(k===0?' on':'');th.onclick=()=>go(k);
+    th.innerHTML='<img src="'+thumbImgs[k]+'" loading="lazy"><div class="tl">'+labels[k]+'</div>';
+    thumbs.appendChild(th);
+  }
+  const dEls=[...dots.children],tEls=[...thumbs.children];
+  function go(n){i=Math.max(0,Math.min(N-1,n));
+    frames.forEach((s,x)=>s.classList.toggle('active',x===i));
+    dEls.forEach((d,x)=>d.classList.toggle('on',x===i));
+    tEls.forEach((t,x)=>t.classList.toggle('on',x===i));
+    document.getElementById('cur').textContent=i+1;
+    document.getElementById('prev').disabled=document.getElementById('prevTop').disabled=(i===0);
+    document.getElementById('next').disabled=document.getElementById('nextTop').disabled=(i===N-1);
+    window.scrollTo({top:0,behavior:'smooth'});}
+  document.getElementById('prev').onclick=document.getElementById('prevTop').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=document.getElementById('nextTop').onclick=()=>go(i+1);
+  document.getElementById('tot').textContent=N;
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+  document.getElementById('fs').onclick=()=>{const s=document.getElementById('stage');if(!document.fullscreenElement)s.requestFullscreen&&s.requestFullscreen();else document.exitFullscreen();};
+  go(0);
+</script>
+</body>
+</html>
